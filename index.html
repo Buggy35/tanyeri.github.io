@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanyeri — Dawnhold</title>
+<meta name="description" content="Tanyeri (Dawnhold) — karanlık epik fantastik evren. İlk saga: Şeytan. İlk kitap: Gündüz Düşleri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#07090F; --night:#0D111C; --night-soft:#141a2a;
+  --ash:#98A0B4; --bone:#EAE3D1;
+  --dawn:#D8A24E; --dawn-bright:#F2C97F; --kan:#8E2F3C;
+  --line:rgba(216,162,78,.22); --maxw:1080px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--abyss);color:var(--ash);font-family:'Spectral',serif;font-weight:300;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--kan);color:var(--bone)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;color:var(--bone);font-weight:500;line-height:1.15}
+a{color:var(--dawn);text-decoration:none;transition:color .25s}
+a:hover{color:var(--dawn-bright)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--dawn);outline-offset:3px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.eyebrow{font-weight:500;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--dawn)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;transition:background .4s,border-color .4s,padding .4s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(7,9,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(216,162,78,.12);padding:12px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-family:'Cormorant Garamond',serif;font-size:1.3rem;letter-spacing:.22em;color:var(--bone);text-transform:uppercase}
+.brand span{color:var(--dawn)}
+.nav-links{display:flex;gap:30px;align-items:center;list-style:none}
+.nav-links a{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+.nav-links a:hover{color:var(--dawn-bright)}
+.lang-toggle{font-family:'Spectral',serif;font-size:.72rem;letter-spacing:.18em;background:none;border:1px solid var(--line);color:var(--ash);padding:6px 14px;border-radius:2px;cursor:pointer;transition:all .25s}
+.lang-toggle:hover{border-color:var(--dawn);color:var(--dawn-bright)}
+@media(max-width:760px){.nav-links{display:none}}
+
+.hero{position:relative;height:100vh;min-height:640px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.sky{position:absolute;inset:0;background:linear-gradient(to bottom,#05060B 0%,#0A0E1B 34%,#131A30 55%,#3A2A33 66%,#7A4630 71%,#D8A24E 74.5%,#7A4630 76%,#0A0C14 78%,var(--abyss) 100%)}
+.sun-glow{position:absolute;left:50%;top:74%;width:140vmin;height:60vmin;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(242,201,127,.32) 0%,rgba(216,162,78,.14) 32%,rgba(142,47,60,.08) 55%,transparent 72%);animation:breathe 9s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:rgba(234,227,209,.7);animation:twinkle 5s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.8}}
+.ridge{position:absolute;left:0;right:0;bottom:0;width:100%;pointer-events:none}
+.hero-content{position:relative;z-index:2;padding:0 24px;transform:translateY(-6vh)}
+.hero-content .eyebrow{display:block;margin-bottom:22px}
+.hero-title{font-size:clamp(4rem,13vw,9.5rem);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);text-shadow:0 0 60px rgba(216,162,78,.25)}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--dawn);letter-spacing:.08em;margin-top:2px}
+.hero-epigraph{max-width:520px;margin:34px auto 0;font-style:italic;font-size:1.02rem;color:var(--ash)}
+.hero-epigraph small{display:block;margin-top:10px;font-style:normal;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(152,160,180,.6)}
+.hero-cta{margin-top:44px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 34px;font-family:'Spectral',serif;font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;border:1px solid var(--dawn);color:var(--dawn-bright);border-radius:2px;transition:all .3s;background:rgba(216,162,78,.04)}
+.btn:hover{background:rgba(216,162,78,.14);color:var(--bone);box-shadow:0 0 30px rgba(216,162,78,.15)}
+.btn.ghost{border-color:rgba(152,160,180,.35);color:var(--ash);background:none}
+.btn.ghost:hover{border-color:var(--ash);color:var(--bone);box-shadow:none}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(152,160,180,.5);animation:drift 3s ease-in-out infinite;z-index:2}
+@keyframes drift{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+.horizon{position:relative;height:1px;max-width:var(--maxw);margin:0 auto;background:linear-gradient(to right,transparent,var(--kan) 25%,var(--dawn) 50%,var(--kan) 75%,transparent);opacity:.55}
+.horizon::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;transform:translate(-50%,-50%);background:var(--abyss);border:1px solid var(--dawn);border-top:none;border-radius:0 0 13px 13px}
+
+section{padding:110px 0}
+.sec-head{margin-bottom:56px}
+.sec-head .eyebrow{display:block;margin-bottom:14px}
+.sec-head h2{font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:.04em}
+.sec-head p{max-width:620px;margin-top:16px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+.saga-grid{display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:start}
+@media(max-width:840px){.saga-grid{grid-template-columns:1fr}}
+.cover{aspect-ratio:2/3;border:1px solid var(--line);border-radius:3px;background:radial-gradient(ellipse at 50% 78%,rgba(216,162,78,.25),transparent 60%),linear-gradient(to bottom,#0A0E1B,#1A1220 70%,#2A1520);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;left:10%;right:10%;top:72%;height:1px;background:linear-gradient(to right,transparent,var(--dawn),transparent)}
+.cover .eyebrow{font-size:.6rem;margin-bottom:14px}
+.cover h3{font-size:2.3rem;letter-spacing:.2em;text-transform:uppercase}
+.cover em{font-family:'Cormorant Garamond',serif;color:var(--dawn);font-size:1.05rem;margin-top:8px;display:block}
+.cover small{position:absolute;bottom:18px;left:0;right:0;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(152,160,180,.55)}
+.saga-info h3{font-size:1.9rem;margin-bottom:6px}
+.saga-info .sub{font-style:italic;color:var(--dawn);margin-bottom:22px;font-family:'Cormorant Garamond',serif;font-size:1.15rem}
+.saga-info p{margin-bottom:18px;max-width:560px}
+.chapters{margin-top:34px;border-top:1px solid rgba(152,160,180,.12)}
+.chapters li{list-style:none;border-bottom:1px solid rgba(152,160,180,.12)}
+.chapters li>*{display:flex;align-items:baseline;gap:18px;padding:13px 6px;transition:background .25s,padding-left .25s;color:inherit}
+.chapters li a:hover{background:rgba(216,162,78,.06);padding-left:14px}
+.chapters .num{font-family:'Cormorant Garamond',serif;color:var(--kan);min-width:52px;font-size:1.05rem;letter-spacing:.08em}
+.chapters li a:hover .num{color:var(--dawn)}
+.chapters .ttl{color:var(--bone);font-size:1rem}
+.chapters .soon{color:rgba(152,160,180,.45);font-style:italic;font-size:.9rem}
+
+.char-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.char{border:1px solid rgba(152,160,180,.14);border-radius:3px;padding:34px 26px 30px;background:linear-gradient(to bottom,var(--night),transparent);position:relative;transition:border-color .3s,transform .3s}
+.char:hover{border-color:var(--line);transform:translateY(-4px)}
+.char::before{content:"";position:absolute;top:0;left:26px;width:44px;height:2px;background:var(--sigil,var(--dawn))}
+.char .epithet{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--sigil,var(--dawn));margin-bottom:10px;display:block}
+.char h3{font-size:1.7rem;margin-bottom:12px}
+.char p{font-size:.94rem;line-height:1.7}
+.char.silver{--sigil:#AAB4C8}.char.gold{--sigil:#D8A24E}.char.ember{--sigil:#B0503F}.char.root{--sigil:#7A8F6E}
+
+.atlas{background:linear-gradient(to bottom,transparent,rgba(13,17,28,.7) 20%,rgba(13,17,28,.7) 80%,transparent)}
+.sea-card{border:1px solid var(--line);border-radius:3px;padding:40px;margin-bottom:26px;text-align:center;background:radial-gradient(ellipse at 50% 120%,rgba(142,47,60,.16),transparent 60%),var(--night)}
+.sea-card h3{font-size:2rem;letter-spacing:.06em}
+.sea-card em{color:var(--dawn);font-family:'Cormorant Garamond',serif;display:block;margin:4px 0 14px}
+.sea-card p{max-width:640px;margin:0 auto}
+.land-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.land{border:1px solid rgba(152,160,180,.14);border-radius:3px;padding:28px 24px;background:var(--night);transition:border-color .3s}
+.land:hover{border-color:var(--line)}
+.land .season{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:10px;vertical-align:middle;background:var(--sc,var(--dawn));box-shadow:0 0 12px var(--sc,var(--dawn))}
+.land h4{display:inline;font-size:1.25rem;vertical-align:middle}
+.land p{font-size:.9rem;margin-top:14px;line-height:1.65}
+.land.winter{--sc:#8FB6D4}.land.spring{--sc:#7A8F6E}.land.summer{--sc:#D8A24E}.land.autumn{--sc:#B0503F}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;border:1px solid rgba(152,160,180,.12);border-radius:3px;overflow:hidden}
+.gloss div{padding:20px 24px;background:var(--night)}
+.gloss .tr{color:var(--bone);font-family:'Cormorant Garamond',serif;font-size:1.2rem}
+.gloss .en{color:var(--dawn);font-style:italic;font-size:.92rem}
+
+footer{padding:80px 0 50px;text-align:center}
+footer .brand{font-size:1.6rem;display:block;margin-bottom:14px}
+.socials{display:flex;gap:26px;justify-content:center;margin:22px 0 30px;flex-wrap:wrap}
+.socials a{font-size:.75rem;letter-spacing:.24em;text-transform:uppercase}
+footer p{font-size:.78rem;color:rgba(152,160,180,.5)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">Tan<span>yeri</span></a>
+    <ul class="nav-links">
+      <li><a href="#saga" data-m="nav_saga"></a></li>
+      <li><a href="#karakterler" data-m="nav_chars"></a></li>
+      <li><a href="#atlas" data-m="nav_atlas"></a></li>
+      <li><a href="#arsiv" data-m="nav_arsiv"></a></li>
+    </ul>
+    <button class="lang-toggle" id="langBtn" aria-label="Change language">EN</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="sky"></div>
+  <div class="stars" id="stars"></div>
+  <div class="sun-glow"></div>
+  <svg class="ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,220 L0,140 L90,120 L170,150 L260,95 L340,135 L430,80 L520,125 L610,100 L700,60 L790,110 L880,85 L980,130 L1080,90 L1170,140 L1260,105 L1350,150 L1440,120 L1440,220 Z" fill="#05060A"/>
+    <path d="M0,220 L0,175 L120,160 L240,185 L360,150 L480,180 L600,155 L720,190 L840,160 L960,185 L1080,155 L1200,180 L1320,160 L1440,180 L1440,220 Z" fill="#07090F"/>
+  </svg>
+  <div class="hero-content">
+    <span class="eyebrow" data-m="hero_ust"></span>
+    <h1 class="hero-title">Tanyeri</h1>
+    <div class="hero-sub">Dawnhold</div>
+    <div class="hero-epigraph">
+      <span data-m="hero_soz"></span>
+      <small data-m="hero_soz_kaynak"></small>
+    </div>
+    <div class="hero-cta">
+      <a class="btn" href="#saga" data-m="hero_btn1"></a>
+      <a class="btn ghost" href="#atlas" data-m="hero_btn2"></a>
+    </div>
+  </div>
+  <div class="scroll-hint" data-m="kaydir"></div>
+</header>
+
+<div class="horizon" aria-hidden="true"></div>
+
+<section id="saga">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-m="saga_ust"></span>
+      <h2 data-m="saga_baslik"></h2>
+      <p data-m="saga_tanim"></p>
+    </div>
+    <div class="saga-grid">
+      <div class="cover reveal">
+        <span class="eyebrow" data-m="kapak_ust"></span>
+        <h3 data-m="kapak_baslik"></h3>
+        <em data-m="kapak_alt"></em>
+        <small data-m="kapak_not"></small>
+      </div>
+      <div class="saga-info reveal">
+        <h3 data-m="kitap_baslik"></h3>
+        <div class="sub" data-m="kitap_alt"></div>
+        <p data-m="kitap_tanim"></p>
+        <p data-m="kitap_not"></p>
+        <ul class="chapters" id="chapterList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="horizon" aria-hidden="true"></div>
+
+<section id="karakterler">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-m="kar_ust"></span>
+      <h2 data-m="kar_baslik"></h2>
+    </div>
+    <div class="char-grid" id="charGrid"></div>
+  </div>
+</section>
+
+<div class="horizon" aria-hidden="true"></div>
+
+<section id="atlas" class="atlas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-m="atlas_ust"></span>
+      <h2 data-m="atlas_baslik"></h2>
+      <p data-m="atlas_tanim"></p>
+    </div>
+    <div class="sea-card reveal" id="seaCard"></div>
+    <div class="land-grid" id="landGrid"></div>
+  </div>
+</section>
+
+<div class="horizon" aria-hidden="true"></div>
+
+<section id="arsiv">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-m="arsiv_ust"></span>
+      <h2 data-m="arsiv_baslik"></h2>
+      <p data-m="arsiv_tanim"></p>
+    </div>
+    <div class="gloss reveal" id="glossGrid"></div>
+  </div>
+</section>
+
+<div class="horizon" aria-hidden="true"></div>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Tan<span style="color:var(--dawn)">yeri</span></span>
+    <p data-m="foot_satir"></p>
+    <div class="socials" id="socials"></div>
+    <p data-m="foot_hak"></p>
+  </div>
+</footer>
+
+<script src="icerik.js"></script>
+<script>
+/* ============ dil & metin motoru — buraya dokunmana gerek yok ============ */
+let lang = localStorage.getItem("tanyeri_lang") || "tr";
+
+function t(obj){ /* {tr,en} nesnesinden aktif dili seç; EN boşsa TR'ye düş */
+  if(!obj) return "";
+  return (lang === "en" && obj.en) ? obj.en : obj.tr;
+}
+
+function renderTexts(){
+  document.querySelectorAll("[data-m]").forEach(el=>{
+    const key = el.dataset.m;
+    if(METIN[key]) el.textContent = t(METIN[key]).replace("{yil}", AYARLAR.yil);
+  });
+}
+
+function renderChapters(){
+  const ul = document.getElementById("chapterList");
+  ul.innerHTML = "";
+  BOLUMLER.forEach((b,i)=>{
+    const li = document.createElement("li");
+    const title = t(b.baslik);
+    if(b.dosya){
+      const a = document.createElement("a");
+      a.href = "oku.html?b=" + i;
+      a.innerHTML = `<span class="num"></span><span class="ttl"></span>`;
+      a.querySelector(".num").textContent = b.no;
+      a.querySelector(".ttl").textContent = title;
+      li.appendChild(a);
+    } else {
+      const d = document.createElement("div");
+      d.innerHTML = `<span class="num"></span><span class="${title ? "ttl" : "soon"}"></span>`;
+      d.querySelector(".num").textContent = b.no;
+      d.querySelector(title ? ".ttl" : ".soon").textContent = title || t(METIN.yakinda);
+      if(title){ /* başlık var ama dosya yok: başlık + yakında */
+        const s = document.createElement("span");
+        s.className = "soon"; s.textContent = t(METIN.yakinda);
+        d.appendChild(s);
+      }
+      li.appendChild(d);
+    }
+    ul.appendChild(li);
+  });
+}
+
+function renderChars(){
+  const g = document.getElementById("charGrid");
+  g.innerHTML = "";
+  KARAKTERLER.forEach(k=>{
+    const a = document.createElement("article");
+    a.className = "char " + k.renk + " reveal in";
+    a.innerHTML = `<span class="epithet"></span><h3></h3><p></p>`;
+    a.querySelector(".epithet").textContent = t(k.unvan);
+    a.querySelector("h3").textContent = k.ad;
+    a.querySelector("p").textContent = t(k.tanim);
+    g.appendChild(a);
+  });
+}
+
+function renderAtlas(){
+  const sc = document.getElementById("seaCard");
+  sc.innerHTML = `<h3></h3><em></em><p></p>`;
+  sc.querySelector("h3").textContent = t(IC_DENIZ.baslik);
+  sc.querySelector("em").textContent = IC_DENIZ.altBaslik;
+  sc.querySelector("p").textContent = t(IC_DENIZ.tanim);
+
+  const lg = document.getElementById("landGrid");
+  lg.innerHTML = "";
+  TOPRAKLAR.forEach(l=>{
+    const d = document.createElement("div");
+    d.className = "land " + l.mevsim + " reveal in";
+    d.innerHTML = `<span class="season" aria-hidden="true"></span><h4></h4><p></p>`;
+    d.querySelector("h4").textContent = t(l.ad);
+    d.querySelector("p").textContent = t(l.tanim);
+    lg.appendChild(d);
+  });
+}
+
+function renderGloss(){
+  const g = document.getElementById("glossGrid");
+  g.innerHTML = "";
+  SOZLUK.forEach(s=>{
+    const d = document.createElement("div");
+    d.innerHTML = `<div class="tr"></div><div class="en"></div>`;
+    d.querySelector(".tr").textContent = s.tr;
+    d.querySelector(".en").textContent = s.en;
+    g.appendChild(d);
+  });
+}
+
+function renderSocials(){
+  const s = document.getElementById("socials");
+  s.innerHTML = "";
+  const mk = (href, label)=>{
+    const a = document.createElement("a");
+    a.href = href; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = label; s.appendChild(a);
+  };
+  if(AYARLAR.tiktok) mk(AYARLAR.tiktok, "TikTok");
+  if(AYARLAR.instagram) mk(AYARLAR.instagram, "Instagram");
+  if(AYARLAR.royalRoad) mk(AYARLAR.royalRoad, "Royal Road");
+  else { const a=document.createElement("a"); a.href="#"; a.textContent=t(METIN.foot_rr); s.appendChild(a); }
+}
+
+function renderAll(){
+  document.title = AYARLAR.siteBasligi;
+  document.documentElement.lang = lang;
+  document.getElementById("langBtn").textContent = lang === "tr" ? "EN" : "TR";
+  renderTexts(); renderChapters(); renderChars(); renderAtlas(); renderGloss(); renderSocials();
+}
+
+document.getElementById("langBtn").addEventListener("click", ()=>{
+  lang = lang === "tr" ? "en" : "tr";
+  localStorage.setItem("tanyeri_lang", lang);
+  renderAll();
+});
+
+/* yıldızlar */
+const stars = document.getElementById("stars");
+for(let i=0;i<70;i++){
+  const st = document.createElement("i");
+  st.style.left = Math.random()*100+"%";
+  st.style.top = Math.random()*55+"%";
+  st.style.animationDelay = (Math.random()*5)+"s";
+  st.style.animationDuration = (3+Math.random()*5)+"s";
+  const sz = Math.random()<.15 ? 3 : (Math.random()<.5 ? 2 : 1);
+  st.style.width = st.style.height = sz+"px";
+  stars.appendChild(st);
+}
+
+/* menü arkaplanı */
+const nav = document.getElementById("nav");
+addEventListener("scroll", ()=>{ nav.classList.toggle("scrolled", scrollY > 40); },{passive:true});
+
+/* kaydırınca belirme */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+renderAll();
+</script>
+</body>
+</html>

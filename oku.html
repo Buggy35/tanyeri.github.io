@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanyeri — Bölüm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#07090F; --night:#0D111C;
+  --ash:#A6ADbf; --bone:#EAE3D1;
+  --dawn:#D8A24E; --dawn-bright:#F2C97F; --kan:#8E2F3C;
+  --line:rgba(216,162,78,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--abyss);color:var(--ash);font-family:'Spectral',serif;font-weight:300;font-size:18.5px;line-height:1.9;-webkit-font-smoothing:antialiased}
+::selection{background:var(--kan);color:var(--bone)}
+a{color:var(--dawn);text-decoration:none;transition:color .25s}
+a:hover{color:var(--dawn-bright)}
+a:focus-visible{outline:2px solid var(--dawn);outline-offset:3px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:14px 0;background:rgba(7,9,15,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(216,162,78,.12)}
+.nav-inner{max-width:760px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:'Cormorant Garamond',serif;font-size:1.15rem;letter-spacing:.22em;color:var(--bone);text-transform:uppercase}
+.brand span{color:var(--dawn)}
+.back{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
+
+main{max-width:700px;margin:0 auto;padding:150px 26px 60px}
+.ch-head{text-align:center;margin-bottom:64px}
+.ch-num{font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:.35em;color:var(--kan);text-transform:uppercase}
+.ch-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,6vw,3rem);color:var(--bone);font-weight:500;margin-top:10px;line-height:1.2}
+.ch-rule{position:relative;height:1px;width:220px;margin:34px auto 0;background:linear-gradient(to right,transparent,var(--dawn),transparent);opacity:.6}
+.ch-rule::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);background:var(--abyss);border:1px solid var(--dawn);border-top:none;border-radius:0 0 10px 10px}
+
+.ch-body p{margin-bottom:1.35em;text-align:justify;color:#B9BFCF}
+.ch-body p:first-of-type::first-letter{
+  font-family:'Cormorant Garamond',serif;font-size:3.4em;line-height:.85;
+  float:left;padding-right:10px;color:var(--dawn);
+}
+.ch-body .epigraph{
+  font-style:italic;text-align:center;color:var(--ash);
+  max-width:520px;margin:0 auto 3em;font-size:1.02rem;
+}
+.ch-body .brk{
+  border:none;text-align:center;margin:2.6em 0;height:auto;
+}
+.ch-body .brk::after{content:"✶ ✶ ✶";color:var(--kan);letter-spacing:.8em;font-size:.8rem}
+.ch-body em{color:#CDD3E0}
+
+.ch-nav{display:flex;justify-content:space-between;gap:16px;margin-top:80px;padding-top:28px;border-top:1px solid rgba(152,160,180,.14)}
+.ch-nav a,.ch-nav span{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+.ch-nav span{color:rgba(152,160,180,.3)}
+.err{text-align:center;color:var(--ash);font-style:italic;padding:40px 0}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="back" href="index.html#saga" id="backLink">← Bölümler</a>
+    <a class="brand" href="index.html">Tan<span>yeri</span></a>
+  </div>
+</nav>
+
+<main>
+  <div class="ch-head">
+    <div class="ch-num" id="chNum"></div>
+    <h1 class="ch-title" id="chTitle"></h1>
+    <div class="ch-rule" aria-hidden="true"></div>
+  </div>
+  <div class="ch-body" id="chBody"></div>
+  <div class="ch-nav">
+    <span id="prevSlot"></span>
+    <span id="nextSlot"></span>
+  </div>
+</main>
+
+<script src="icerik.js"></script>
+<script>
+/* ============ bölüm okuyucu — buraya dokunmana gerek yok ============ */
+let lang = localStorage.getItem("tanyeri_lang") || "tr";
+function t(o){ return (lang==="en" && o && o.en) ? o.en : (o ? o.tr : ""); }
+
+const params = new URLSearchParams(location.search);
+const idx = parseInt(params.get("b"), 10);
+const bolum = BOLUMLER[idx];
+
+document.getElementById("backLink").textContent = t(METIN.oku_geri);
+
+if(!bolum || !bolum.dosya){
+  document.getElementById("chBody").innerHTML = `<p class="err">${t(METIN.oku_hata)}</p>`;
+} else {
+  document.getElementById("chNum").textContent = bolum.no === "Giriş" ? bolum.no : "Bölüm " + bolum.no;
+  document.getElementById("chTitle").textContent = t(bolum.baslik);
+  document.title = "Tanyeri — " + t(bolum.baslik);
+
+  fetch("bolumler/" + bolum.dosya)
+    .then(r => { if(!r.ok) throw new Error(); return r.text(); })
+    .then(txt => {
+      const body = document.getElementById("chBody");
+      body.innerHTML = "";
+      /* Biçim kuralları:
+         - Boş satır = yeni paragraf
+         - ">" ile başlayan paragraf = epigraf (ortalanmış italik)
+         - Tek başına "***" satırı = sahne arası süs
+         - *kelime* = italik                                       */
+      const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      txt.replace(/\r/g,"").split(/\n\s*\n/).forEach(blok=>{
+        blok = blok.trim();
+        if(!blok) return;
+        if(blok === "***"){ const hr=document.createElement("hr"); hr.className="brk"; body.appendChild(hr); return; }
+        const p = document.createElement("p");
+        let html;
+        if(blok.startsWith(">")){ p.className = "epigraph"; html = esc(blok.replace(/^>\s*/,"")); }
+        else html = esc(blok);
+        html = html.replace(/\*([^*\n]+)\*/g, "<em>$1</em>").replace(/\n/g,"<br>");
+        p.innerHTML = html;
+        body.appendChild(p);
+      });
+    })
+    .catch(()=>{ document.getElementById("chBody").innerHTML = `<p class="err">${t(METIN.oku_hata)}</p>`; });
+
+  /* önceki / sonraki (sadece yayında olan bölümler arasında gezinir) */
+  const yayinda = i => BOLUMLER[i] && BOLUMLER[i].dosya;
+  let p = idx-1; while(p >= 0 && !yayinda(p)) p--;
+  let n = idx+1; while(n < BOLUMLER.length && !yayinda(n)) n++;
+  if(p >= 0){
+    const a=document.createElement("a"); a.href="oku.html?b="+p; a.textContent=t(METIN.oku_onceki);
+    document.getElementById("prevSlot").replaceWith(a);
+  }
+  if(n < BOLUMLER.length){
+    const a=document.createElement("a"); a.href="oku.html?b="+n; a.textContent=t(METIN.oku_sonraki);
+    document.getElementById("nextSlot").replaceWith(a);
+  }
+}
+</script>
+</body>
+</html>

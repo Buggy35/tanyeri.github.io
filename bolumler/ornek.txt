@@ -1,0 +1,13 @@
+> Buraya bölümün epigrafını yazabilirsin. ">" ile başlayan paragraf ortalanmış italik görünür. İstemiyorsan bu satırı sil.
+
+Bu bir örnek bölüm dosyasıdır. Apple Pages'ten metnini kopyala, buraya yapıştır, dosyayı "bolum-1.txt" gibi bir adla kaydet.
+
+Kurallar çok basit: iki paragraf arasında bir boş satır bırak. Her boş satır yeni bir paragraf başlatır. İlk paragrafın ilk harfi otomatik olarak büyük süslü harf (drop cap) olur.
+
+Bir kelimeyi *yıldızların arasına* alırsan italik görünür. Segdro'nun iç sesi gibi vurgular için birebir.
+
+***
+
+Tek başına üç yıldız (***) yazdığın satır, sahne arası süsüne dönüşür — yukarıdaki gibi.
+
+Hepsi bu. Dosyayı kaydet, icerik.js içindeki BOLUMLER listesinde ilgili bölümün dosya: "" kısmına bu dosyanın adını yaz, GitHub'a yükle. Bölüm yayında.
